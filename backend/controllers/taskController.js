@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 const Task = require("../models/Task");
 
@@ -20,7 +19,8 @@ exports.createTask = async (req, res, next) => {
     }
 
     const task = await Task.create({
-      title,
+      user: req.user._id,
+      title: title.trim(),
       description,
       isCompleted,
       dueDate
@@ -35,7 +35,9 @@ exports.createTask = async (req, res, next) => {
 // GET ALL TASKS
 exports.getTasks = async (req, res, next) => {
   try {
-    const filter = {};
+    const filter = {
+      user: req.user._id
+    };
 
     if (req.query.completed !== undefined) {
       if (!["true", "false"].includes(req.query.completed)) {
@@ -64,7 +66,10 @@ exports.getTaskById = async (req, res, next) => {
       });
     }
 
-    const task = await Task.findById(req.params.id);
+    const task = await Task.findOne({
+      _id: req.params.id,
+      user: req.user._id
+    });
 
     if (!task) {
       return res.status(404).json({
@@ -119,15 +124,19 @@ exports.updateTask = async (req, res, next) => {
       });
     }
 
-    if ("isCompleted" in updates &&
-        typeof updates.isCompleted !== "boolean") {
+    if (
+      "isCompleted" in updates &&
+      typeof updates.isCompleted !== "boolean"
+    ) {
       return res.status(400).json({
         message: "isCompleted must be a boolean"
       });
     }
 
-    if ("description" in updates &&
-        typeof updates.description !== "string") {
+    if (
+      "description" in updates &&
+      typeof updates.description !== "string"
+    ) {
       return res.status(400).json({
         message: "Description must be a string"
       });
@@ -141,8 +150,11 @@ exports.updateTask = async (req, res, next) => {
       updates.description = updates.description.trim();
     }
 
-    const task = await Task.findByIdAndUpdate(
-      req.params.id,
+    const task = await Task.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        user: req.user._id
+      },
       updates,
       { new: true, runValidators: true }
     );
@@ -168,7 +180,10 @@ exports.deleteTask = async (req, res, next) => {
       });
     }
 
-    const task = await Task.findByIdAndDelete(req.params.id);
+    const task = await Task.findOneAndDelete({
+      _id: req.params.id,
+      user: req.user._id
+    });
 
     if (!task) {
       return res.status(404).json({

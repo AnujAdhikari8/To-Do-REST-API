@@ -1,96 +1,141 @@
-# To-Do List REST API
+# To-Do List Application with JWT Authentication
 
-## Project Description
-
-This project is a To-Do List REST API developed using Node.js, Express.js, and MongoDB. It allows users to create, view, update, delete, and filter tasks. MongoDB is used to store task information permanently.
-
-## Technologies Used
-
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- Postman
-- dotenv
-- CORS
+A full-stack To-Do List application built using React, Node.js, Express.js, and MongoDB. The application allows users to register, log in, and securely manage their personal tasks.
 
 ## Features
 
-- Create a new task.
-- Retrieve all tasks.
-- Retrieve a single task using its ID.
-- Update an existing task.
-- Delete a task.
+### Authentication
+- User registration and login.
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Protected dashboard.
+- User-specific task management.
+- JWT stored in React memory.
+
+### Task Management
+- Create new tasks.
+- View all personal tasks.
+- Edit task details.
+- Mark tasks as completed or pending.
+- Delete tasks.
 - Filter tasks by completion status.
-- Validate task information.
-- Handle errors with appropriate HTTP status codes.
 
-## Task Information
+### User Interface
+- React-based responsive interface.
+- Loading skeletons.
+- Error notifications.
+- Login and registration pages.
 
-Each task contains:
+## Technologies Used
 
-- `title`: Required task title.
-- `description`: Optional task description.
-- `isCompleted`: Completion status (default: false).
-- `dueDate`: Optional task deadline.
-- `createdAt`: Task creation date.
-- `updatedAt`: Last update date.
+**Frontend:** React, Vite, Axios, React Router, CSS.
+
+**Backend:** Node.js, Express.js, MongoDB, Mongoose, JWT, bcryptjs.
+
+**Development Tools:** Visual Studio Code, Postman, MongoDB Atlas, Git, GitHub.
+
+## Project Structure
+
+```text
+todo-rest-api/
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+├── .gitignore
+├── README.md
+└── To-Do REST API.postman_collection.json
+```
 
 ## Installation and Setup
 
-1. Clone or download the project.
-2. Open the project folder in VS Code.
-3. Install the dependencies:
+### 1. Clone the Repository
 
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/AnujAdhikari8/To-Do-REST-API.git
+cd To-Do-REST-API
+```
 
-4. Create a `.env` file in the root directory and add:
+### 2. Backend Setup
 
-   ```env
-   PORT=5000
-   MONGO_URI=your_mongodb_connection_string
-   ```
+```bash
+cd backend
+npm install
+```
 
-5. Replace the example MongoDB connection string with your own MongoDB Atlas connection string.
+Create a `.env` file inside the backend folder and configure:
 
-6. Start the development server:
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+JWT_EXPIRES_IN=1d
+```
 
-   ```bash
-   npm run dev
-   ```
+Start the backend:
 
-The server will run at `http://localhost:5000`.
+```bash
+npm run dev
+```
+
+The backend runs at `http://localhost:5000`.
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL provided by Vite, usually `http://localhost:5173`.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/tasks` | Create a task |
-| GET | `/api/tasks` | Get all tasks |
-| GET | `/api/tasks/:id` | Get a single task |
-| PATCH | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
-| GET | `/api/tasks?completed=true` | Get completed tasks |
-| GET | `/api/tasks?completed=false` | Get incomplete tasks |
+| POST | /api/auth/signup | Register a user |
+| POST | /api/auth/login | Log in a user |
+| GET | /api/tasks | Get personal tasks |
+| POST | /api/tasks | Create a task |
+| GET | /api/tasks/:id | Get a single task |
+| PATCH | /api/tasks/:id | Update a task |
+| DELETE | /api/tasks/:id | Delete a task |
 
-## Testing
+Task endpoints require a valid JWT access token in the Authorization header.
 
-The API endpoints were tested using Postman. The tests include creating tasks, retrieving tasks, updating tasks, deleting tasks, filtering tasks, and checking error responses.
+## Database Configuration
 
-The exported Postman collection is included in this project:
+This project uses MongoDB Atlas. Create a MongoDB database, configure the connection string in the backend `.env` file, and allow your development IP address through Atlas Network Access.
 
-`To-Do REST API.postman_collection.json`
+## Security
 
-## Database
+- Passwords are hashed before being stored.
+- JWT authentication protects task routes.
+- Users can only access their own tasks.
+- Environment variables are excluded from Git.
+- Authentication tokens are stored in React memory rather than local storage.
 
-MongoDB Atlas is used as the cloud database. Mongoose provides the schema and database operations for storing and managing tasks.
+## Author
 
-## Security Note
+**Anuj Adhikari**
 
-The `.env` file contains private database credentials and should never be uploaded to GitHub. It is excluded using `.gitignore`.
+International American University
 
-## Conclusion
+CSE220 – Principles of Software Engineering
 
-This project demonstrates how to develop a REST API using Node.js, Express.js, and MongoDB. It provides basic CRUD operations, data validation, database connectivity, and error handling.
+## GitHub Repository
+
+https://github.com/AnujAdhikari8/To-Do-REST-API

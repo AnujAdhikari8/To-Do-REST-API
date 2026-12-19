@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -10,19 +9,24 @@ const {
   deleteTask
 } = require("../controllers/taskController");
 
-// Create task
+const protect = require("../middleware/authMiddleware");
+
+// Protect all task routes
+router.use(protect);
+
+// Create a new task
 router.post("/", createTask);
 
 // Get all tasks
 router.get("/", getTasks);
 
-// Get task by ID
+// Get a single task by ID
 router.get("/:id", getTaskById);
 
-// Update task
+// Update a task
 router.patch("/:id", updateTask);
 
-// Delete task
+// Delete a task
 router.delete("/:id", deleteTask);
 
 module.exports = router;

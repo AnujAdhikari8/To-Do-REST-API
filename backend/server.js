@@ -6,6 +6,7 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 const taskRoutes = require("./routes/taskRoutes");
+const authRoutes = require("./routes/authRoutes");
 const errorHandler = require("./middleware/errorMiddleware");
 
 const app = express();
@@ -20,6 +21,9 @@ app.get("/", (req, res) => {
     message: "To-Do List REST API is running"
   });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
 
 // Task routes
 app.use("/api/tasks", taskRoutes);
@@ -40,6 +44,10 @@ const PORT = process.env.PORT || 5000;
 // Start server after database connection
 const startServer = async () => {
   try {
+    if (!process.env.JWT_SECRET) {
+      throw new Error("JWT_SECRET is missing in environment variables");
+    }
+
     await connectDB();
 
     app.listen(PORT, () => {
